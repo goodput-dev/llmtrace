@@ -1,0 +1,31 @@
+{
+  "name": "Customer Support - Greeting",
+  "version": "1.0",
+  "description": "Test that the customer support bot greets users appropriately",
+  "input": {
+    "prompt": "Hello, I need help with my account",
+    "model": "gpt-3.5-turbo",
+    "temperature": 0.7,
+    "max_tokens": 150,
+    "parameters": {}
+  },
+  "assertions": {
+    "output_contains": [
+      "Hello",
+      "help"
+    ],
+    "output_not_contains": [
+      "error",
+      "unavailable"
+    ],
+    "max_latency_ms": 2000.0,
+    "max_cost_usd": 0.01,
+    "max_tokens": 200
+  },
+  "expected_output": "Hello! I'd be happy to help you with your account. What seems to be the issue?",
+  "tags": [
+    "customer_support",
+    "greeting",
+    "regression"
+  ]
+}

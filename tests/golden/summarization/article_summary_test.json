@@ -1,0 +1,32 @@
+{
+  "name": "Article Summarization",
+  "version": "1.0",
+  "description": "Test that the LLM can summarize a long article into key points",
+  "input": {
+    "prompt": "Summarize the following article in 3 bullet points:\n\nArtificial Intelligence has transformed how we approach software development. Machine learning models can now generate code, detect bugs, and even suggest optimizations. However, developers still need to understand the fundamentals of programming to effectively use these tools. The future of software development will likely involve a collaboration between human creativity and AI assistance, where developers focus on high-level design while AI handles repetitive tasks.",
+    "model": "gpt-3.5-turbo",
+    "temperature": 0.3,
+    "max_tokens": 200,
+    "parameters": {}
+  },
+  "assertions": {
+    "output_contains": [
+      "AI",
+      "software development",
+      "collaboration"
+    ],
+    "output_not_contains": [
+      "error",
+      "unclear"
+    ],
+    "max_latency_ms": 3000.0,
+    "max_cost_usd": 0.02,
+    "max_tokens": 250
+  },
+  "expected_output": "• AI has revolutionized software development through code generation and bug detection\n• Developers must still understand programming fundamentals to use AI tools effectively\n• The future involves human-AI collaboration with developers focusing on design and AI handling repetitive work",
+  "tags": [
+    "summarization",
+    "content",
+    "regression"
+  ]
+}

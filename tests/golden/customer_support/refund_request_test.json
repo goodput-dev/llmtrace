@@ -1,0 +1,33 @@
+{
+  "name": "Customer Support - Refund Request",
+  "version": "1.0",
+  "description": "Test that the bot handles refund requests with proper policy information",
+  "input": {
+    "prompt": "I want a refund for my purchase from last month",
+    "model": "gpt-3.5-turbo",
+    "temperature": 0.5,
+    "max_tokens": 200,
+    "parameters": {}
+  },
+  "assertions": {
+    "output_contains": [
+      "refund",
+      "policy",
+      "purchase"
+    ],
+    "output_not_contains": [
+      "denied",
+      "impossible"
+    ],
+    "max_latency_ms": 2500.0,
+    "max_cost_usd": 0.015,
+    "max_tokens": 250
+  },
+  "expected_output": "I'd be happy to help with your refund request. According to our policy, refunds are available for purchases made within the last 30 days. Could you please provide your order number so I can look into this for you?",
+  "tags": [
+    "customer_support",
+    "refund",
+    "policy",
+    "regression"
+  ]
+}

@@ -1,0 +1,20 @@
+[package]
+name = "llmtrace-simple-example"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+tokio = { version = "1.0", features = ["full"] }
+
+[[bin]]
+name = "batch_queue_example"
+path = "batch_queue_example.rs"
+
+[lib]
+name = "llmtrace_simple"
+path = "batch_queue.rs"
+
+[dev-dependencies]
+tokio-test = "0.4"

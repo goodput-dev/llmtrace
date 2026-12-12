@@ -1,0 +1,291 @@
+{
+  "name": "llmtrace",
+  "displayName": "LLMTrace Debugger",
+  "description": "Debug LLM applications with stepwise execution, breakpoints, and live trace visualization",
+  "version": "0.1.0",
+  "publisher": "goodput",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/goodput-dev/llmtrace"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Other"
+  ],
+  "activationEvents": [
+    "onDebugResolve:llmtrace",
+    "onCommand:llmtrace.connect",
+    "onView:llmtraceTraces"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "LLMTrace",
+      "properties": {
+        "llmtrace.collectorUrl": {
+          "type": "string",
+          "default": "http://localhost:8080",
+          "description": "URL of the LLMTrace collector"
+        },
+        "llmtrace.autoConnect": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically connect to collector on startup"
+        },
+        "llmtrace.codeLens.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline metrics above traced functions"
+        },
+        "llmtrace.codeLens.refreshInterval": {
+          "type": "number",
+          "default": 30,
+          "description": "Refresh interval for CodeLens metrics in seconds"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "llmtrace",
+          "title": "LLMTrace",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "llmtrace": [
+        {
+          "id": "llmtraceTraces",
+          "name": "Traces"
+        },
+        {
+          "id": "llmtraceObservations",
+          "name": "Observations"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "llmtrace.connect",
+        "title": "Connect to Collector",
+        "category": "LLMTrace"
+      },
+      {
+        "command": "llmtrace.disconnect",
+        "title": "Disconnect from Collector",
+        "category": "LLMTrace"
+      },
+      {
+        "command": "llmtrace.refresh",
+        "title": "Refresh Traces",
+        "category": "LLMTrace",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "llmtrace.clearTraces",
+        "title": "Clear Traces",
+        "category": "LLMTrace",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "llmtrace.setBreakpoint",
+        "title": "Set LLM Breakpoint",
+        "category": "LLMTrace"
+      },
+      {
+        "command": "llmtrace.showTraceDetails",
+        "title": "Show Trace Details",
+        "category": "LLMTrace"
+      },
+      {
+        "command": "llmtrace.showFunctionDetails",
+        "title": "Show Function Details",
+        "category": "LLMTrace"
+      },
+      {
+        "command": "llmtrace.viewFunctionTraces",
+        "title": "View Function Traces",
+        "category": "LLMTrace"
+      },
+      {
+        "command": "llmtrace.refreshCodeLens",
+        "title": "Refresh Code Lens",
+        "category": "LLMTrace"
+      },
+      {
+        "command": "llmtrace.openTraceDetail",
+        "title": "Open Trace Details",
+        "category": "LLMTrace"
+      },
+      {
+        "command": "llmtrace.searchTraces",
+        "title": "Search Traces",
+        "category": "LLMTrace",
+        "icon": "$(search)"
+      },
+      {
+        "command": "llmtrace.shareTrace",
+        "title": "Share Trace",
+        "category": "LLMTrace",
+        "icon": "$(link)"
+      },
+      {
+        "command": "llmtrace.copyTraceId",
+        "title": "Copy Trace ID",
+        "category": "LLMTrace",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "llmtrace.openTraceInBrowser",
+        "title": "Open Trace in Browser",
+        "category": "LLMTrace",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "llmtrace.debugWithAi",
+        "title": "Debug with AI",
+        "category": "LLMTrace",
+        "icon": "$(lightbulb)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "llmtrace.refresh",
+          "when": "view == llmtraceTraces",
+          "group": "navigation"
+        },
+        {
+          "command": "llmtrace.clearTraces",
+          "when": "view == llmtraceTraces",
+          "group": "navigation"
+        },
+        {
+          "command": "llmtrace.searchTraces",
+          "when": "view == llmtraceTraces",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "llmtrace.showTraceDetails",
+          "when": "view == llmtraceTraces",
+          "group": "inline"
+        },
+        {
+          "command": "llmtrace.shareTrace",
+          "when": "view == llmtraceTraces && viewItem == trace",
+          "group": "1_share"
+        },
+        {
+          "command": "llmtrace.copyTraceId",
+          "when": "view == llmtraceTraces",
+          "group": "2_copy"
+        },
+        {
+          "command": "llmtrace.openTraceInBrowser",
+          "when": "view == llmtraceTraces",
+          "group": "3_external"
+        },
+        {
+          "command": "llmtrace.debugWithAi",
+          "when": "view == llmtraceTraces",
+          "group": "4_ai"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "llmtrace.setBreakpoint",
+          "when": "editorLangId == python || editorLangId == typescript || editorLangId == javascript",
+          "group": "llmtrace"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "llmtrace.searchTraces",
+          "when": "true"
+        },
+        {
+          "command": "llmtrace.shareTrace",
+          "when": "true"
+        },
+        {
+          "command": "llmtrace.debugWithAi",
+          "when": "true"
+        }
+      ]
+    },
+    "debuggers": [
+      {
+        "type": "llmtrace",
+        "label": "LLMTrace",
+        "configurationAttributes": {
+          "launch": {
+            "required": [],
+            "properties": {
+              "collectorUrl": {
+                "type": "string",
+                "description": "LLMTrace collector URL",
+                "default": "http://localhost:8080"
+              },
+              "program": {
+                "type": "string",
+                "description": "Python/Node script to debug"
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "llmtrace",
+            "request": "launch",
+            "name": "Debug LLM Application",
+            "collectorUrl": "http://localhost:8080",
+            "program": "${file}"
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "LLMTrace: Debug",
+            "description": "Debug LLM application with LLMTrace",
+            "body": {
+              "type": "llmtrace",
+              "request": "launch",
+              "name": "Debug LLM Application",
+              "collectorUrl": "http://localhost:8080",
+              "program": "^\"\\${file}\""
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@types/ws": "^8.5.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.0.0"
+  },
+  "dependencies": {
+    "ws": "^8.14.0",
+    "@vscode/debugadapter": "^1.61.0",
+    "@vscode/debugprotocol": "^1.61.0"
+  }
+}

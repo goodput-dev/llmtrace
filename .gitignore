@@ -1,0 +1,39 @@
+# Rust
+/target
+target/
+**/*.rs.bk
+
+# Node / frontend
+node_modules/
+dist/
+out/
+.nuxt/
+.output/
+.nitro/
+.cache/
+*.tsbuildinfo
+*.vsix
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Local databases and data
+*.db
+*.db.wal
+*.duckdb
+*.duckdb.wal
+*.parquet
+memista.*
+*.usearch
+data/
+
+# Editors and env
+.vscode
+.idea
+.DS_Store
+*.env
+.env
+!.env.example

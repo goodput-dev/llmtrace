@@ -1,0 +1,48 @@
+# LLMTrace Plugin Manifest
+# This file defines which plugins are loaded and their configuration
+
+# Core plugins (built-in functionality)
+[plugin.pii_redactor]
+path = "core/pii_redactor.rhai"
+hooks = ["OnTraceReceived", "OnObservationReceived"]
+enabled = true
+priority = 10
+description = "Redacts PII (emails, phone numbers, SSNs) from trace data"
+
+[plugin.cost_calculator]
+path = "core/cost_calculator.rhai"
+hooks = ["OnObservationStored"]
+enabled = true
+priority = 50
+description = "Calculates costs for LLM API calls based on model and token usage"
+
+[plugin.token_counter]
+path = "core/token_counter.rhai"
+hooks = ["OnObservationReceived"]
+enabled = true
+priority = 20
+description = "Counts tokens in prompts and responses for usage tracking"
+
+# Compatibility plugins (support for other tools)
+[plugin.langfuse_compat]
+path = "compatibility/langfuse.rhai"
+hooks = ["OnTraceReceived", "OnObservationReceived"]
+enabled = false  # Enable when migrating from Langfuse
+priority = 5
+description = "Langfuse compatibility layer for custom fields"
+
+# Example plugins (disabled by default)
+[plugin.slack_alerts]
+path = "examples/slack_alerts.rhai"
+hooks = ["OnObservationStored"]
+enabled = false
+priority = 100
+description = "Send Slack alerts for high latency or errors"
+config = { webhook_url = "https://hooks.slack.com/services/YOUR/WEBHOOK/URL" }
+
+[plugin.cost_optimizer]
+path = "examples/cost_optimizer.rhai"
+hooks = ["OnObservationStored"]
+enabled = false
+priority = 100
+description = "Suggests optimizations for high-cost operations"

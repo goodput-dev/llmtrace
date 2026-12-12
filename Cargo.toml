@@ -1,0 +1,127 @@
+[package]
+name = "llmtrace-core"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "LLM observability backend: Langfuse/LangSmith-compatible ingest, DuckDB/ClickHouse storage, Rhai eval plugins"
+repository = "https://github.com/goodput-dev/llmtrace"
+homepage = "https://goodput.dev"
+authors = ["Goodput"]
+publish = false
+
+[dependencies]
+# For async runtime
+tokio = { version = "1.0", features = ["full"] }
+# For serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# For high-performance tracing
+tracing = "0.1"
+tracing-subscriber = "0.3"
+# For messaging (nng)
+nng = "1.0"
+# For async messaging
+async-nng = "0.2"
+# For database (DuckDB)
+duckdb = { version = "1.4", features = ["bundled"] }
+# For database (ClickHouse)
+clickhouse = "0.11"
+# For Parquet file format
+parquet = { version = "54", default-features = false, features = ["arrow", "zstd"] }
+# For Arrow columnar data - using latest version which may have chrono fix
+arrow = { version = "54", default-features = false, features = ["ipc"] }
+# For S3 object storage (AWS SDK)
+aws-sdk-s3 = "1.70"
+aws-config = "1.5"
+# For object storage abstraction (S3/GCS/Azure)
+object_store = { version = "0.11", features = ["aws", "gcp", "azure"] }
+# For HTTP client
+reqwest = { version = "0.11", features = ["json"] }
+# For error handling
+anyhow = "1.0"
+# For environment variables
+env_logger = "0.10"
+# For time handling
+chrono = { version = "0.4", features = ["serde"] }
+# For UUID generation
+uuid = { version = "1.0", features = ["v4", "serde"] }
+# For async traits
+async-trait = "0.1"
+axum = { version = "0.7.5", features = ["ws"] }
+# For serving static files
+tower-http = { version = "0.5", features = ["fs"] }
+# For async channels
+tokio-stream = "0.1"
+# For SSE streaming
+async-stream = "0.3"
+# For futures utilities
+futures = "0.3"
+# For base64 encoding/decoding
+base64 = "0.21"
+# For plugin system (Rhai scripting)
+rhai = { version = "1.17", features = ["sync", "serde", "only_i32"] }
+# For file watching (hot reload)
+notify = { version = "6.1", default-features = false, features = ["macos_kqueue"] }
+# For CLI argument parsing
+clap = { version = "4.4", features = ["derive"] }
+# For PostgreSQL database (multi-tenancy)
+sqlx = { version = "0.8", features = ["runtime-tokio", "postgres", "uuid", "chrono", "json"] }
+# For API key hashing
+bcrypt = "0.15"
+# For random key generation
+rand = "0.8"
+# High-performance memory allocator
+mimalloc = { version = "0.1", default-features = false }
+# For ergonomic error handling
+thiserror = "1.0"
+# For Prometheus metrics
+prometheus = "0.13"
+# For static metric definitions
+lazy_static = "1.4"
+
+# ============================================================================
+# TUI Dependencies
+# ============================================================================
+# Terminal UI framework
+ratatui = "0.28"
+# Cross-platform terminal backend
+crossterm = "0.28"
+# Tree widget for observation hierarchy
+tui-tree-widget = "0.22"
+# Text input widget
+tui-input = "0.10"
+# Clipboard support
+copypasta = "0.10"
+# Open URLs in browser
+webbrowser = "1.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "llmtrace"
+path = "src/main.rs"
+
+[features]
+default = []
+multi-tenancy = []
+
+[dev-dependencies]
+tokio-test = "0.4"
+tempfile = "3.0"
+
+[[example]]
+name = "test_live_tail"
+path = "examples/test_live_tail.rs"
+
+[[example]]
+name = "test_hot_reload"
+path = "examples/test_hot_reload.rs"
+
+[[example]]
+name = "test_soft_delete"
+path = "examples/test_soft_delete.rs"
+
+[[example]]
+name = "test_parquet_s3"
+path = "examples/test_parquet_s3.rs"
